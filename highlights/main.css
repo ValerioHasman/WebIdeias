@@ -1,14 +1,21 @@
+.pilula {
+  width: 10rem;
+  height: 32px;
+}
+
 .teste-trava-frame {
-  width: 100%;
-  transition: width 4s linear;
+  width: 10rem;
+  transition: width 1.5s linear;
 
   &.ativo {
-    width: 10rem;
+    width: 100%;
   }
 }
 
-html {
+* {
   scrollbar-gutter: stable both-edges;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(153, 153, 153, 0.5) transparent;
 }
 
 label.form-control:focus-within {
@@ -22,4 +29,8 @@ label.form-control:focus-within {
 label.form-control:focus-within :focus {
   outline: 0;
   box-shadow: none;
+}
+
+.outline-primary {
+  outline-color: #86b7fe;
 }

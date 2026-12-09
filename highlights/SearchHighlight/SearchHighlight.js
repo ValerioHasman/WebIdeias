@@ -5,7 +5,7 @@ export default class SearchHighlight extends EventTarget {
   #limite = 20;
   #container = document.createElement("div");
   #agendador = new Agendador(500);
-  #catalogo = new Map();
+  #catalogo = [];
   #thread = 0;
   #respiro = 10000;
 
@@ -52,10 +52,33 @@ export default class SearchHighlight extends EventTarget {
       throw new Error("Precisa ser um Array");
     }
 
-    this.#catalogo.clear();
+    this.#catalogo.length = lista.length;
 
-    for (const item of lista) {
-      this.#catalogo.set(item, limparString(this.callbackTexto(item)));
+    for (let indice = 0; indice < lista.length; indice++) {
+      const objeto = lista[indice];
+      this.#catalogo[indice] = {
+        item: objeto,
+        fraseNormalizada: limparString(this.callbackTexto(objeto))
+      };
+    }
+  }
+
+  /** @readonly */
+  adicionarDados(lista) {
+    if (!(lista instanceof Array)) {
+      throw new Error("Precisa ser um Array");
+    }
+
+    const lengthInicial = this.#catalogo.length;
+
+    this.#catalogo.length = lengthInicial + lista.length;
+
+    for (let indice = 0; indice < lista.length; indice++) {
+      const objeto = lista[indice];
+      this.#catalogo[lengthInicial + indice] = {
+        item: objeto,
+        fraseNormalizada: limparString(this.callbackTexto(objeto))
+      };
     }
   }
 
@@ -84,7 +107,7 @@ export default class SearchHighlight extends EventTarget {
 
     const respiro = new Respiro(this.#respiro);
 
-    for (const [item, fraseNormalizada] of this.#catalogo) {
+    for (const { item, fraseNormalizada } of this.#catalogo) {
       const esperei = await respiro.espere();
       if (thread != this.#thread)
         return;
@@ -217,7 +240,7 @@ class Respiro {
   }
 
   async espere() {
-    const espere = this.#iteracoes++ % this.#iteracao === 0;
+    const espere = ++this.#iteracoes % this.#iteracao === 0;
     if (espere) {
       await new Promise(r => { setTimeout(r) });
     }
