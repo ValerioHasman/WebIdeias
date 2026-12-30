@@ -1,0 +1,53 @@
+/* Container do menu com efeito de vidro moderno */
+.popover-context-menu-on {
+  /* Efeito glassmorphism */
+  background: color-mix(in srgb, var(--bs-body-bg) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  /* Borda sutil */
+  border: 1px solid color-mix(in srgb, var(--bs-border-color) 50%, transparent);
+
+  /* Sombra moderna em camadas */
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.1),
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 0 0 1px rgb(0 0 0 / 0.02);
+
+  /* Scroll suave para submenus longos */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+
+  /* Scrollbar estilizado */
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--bs-secondary) 40%, transparent);
+    border-radius: 3px;
+
+    &:hover {
+      background: color-mix(in srgb, var(--bs-secondary) 60%, transparent);
+    }
+  }
+}
+
+/* Itens do menu com hover suave */
+.list-group-item-action {
+  transition: background-color 0.15s ease, color 0.15s ease;
+  gap: 0.5rem;
+
+  &:hover {
+    background: color-mix(in srgb, var(--bs-primary) 10%, transparent);
+  }
+
+  &:active {
+    background: color-mix(in srgb, var(--bs-primary) 20%, transparent);
+  }
+}

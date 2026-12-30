@@ -1,0 +1,15 @@
+.ponto-colocacao-ordem {
+  position: relative;
+  pointer-events: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 2px;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-1px);
+    background-color: var(--bs-emphasis-color);
+  }
+}

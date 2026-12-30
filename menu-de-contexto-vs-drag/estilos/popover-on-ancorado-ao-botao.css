@@ -1,0 +1,58 @@
+.popover-context-menu-on {
+
+  transition-property: opacity, scale, display, overlay;
+  transition-duration: 0.1s;
+  transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition-behavior: allow-discrete;
+
+  opacity: 0;
+  scale: 0.8;
+
+  &:popover-open {
+    opacity: 1;
+    scale: 1;
+
+    @starting-style {
+      opacity: 0;
+      scale: 0.8;
+    }
+  }
+}
+
+.ancorado-context-menu-ao-botao {
+  user-select: none;
+  /* min-width: min-content; */
+  max-height: 100vh;
+  max-height: 100dvh;
+  position: fixed;
+  inset: unset;
+  margin: 0;
+
+  position-area: right span-bottom;
+  position-try-fallbacks:
+    right span-top,
+    right,
+    left span-bottom,
+    left span-top,
+    left;
+}
+
+.alvo-context-menu {
+  position: fixed;
+  background-color: transparent;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 576px) {
+  .ancorado-context-menu-ao-botao {
+    position-anchor: unset !important;
+    position-area: center;
+    margin: auto;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+}

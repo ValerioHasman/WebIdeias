@@ -1,0 +1,12 @@
+.line-clamp-1-box {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.word-break-all {
+  word-break: break-all;
+}
